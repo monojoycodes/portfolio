@@ -58,7 +58,7 @@ export default function Terminal(){
      github:<a href={github}>Visit my GitHub profile</a>,
      contact:<a href="mailto:24deym@rbunagpur.in">24deym@rbunagpur.in</a>,
      roles:'Open to software development internships and full-time roles.',
-     resume:<a href="/resume.pdf">Open Resume PDF</a>,
+     resume:<a href="/current-resume.pdf">Open Resume PDF</a>,
      chat:'Opened Resume chat.'
    };
    setInput('');

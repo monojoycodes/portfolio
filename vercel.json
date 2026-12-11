@@ -1,0 +1,1 @@
+{"functions":{"api/resume.py":{"includeFiles":"public/resume.pdf"}},"rewrites":[{"source":"/add-resume","destination":"/api/resume"},{"source":"/current-resume.pdf","destination":"/api/resume?download=1"}]}

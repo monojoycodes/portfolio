@@ -4,3 +4,4 @@ build-ssr/
 .vercel/
 .env
 .env.*
+__pycache__/
