@@ -15,7 +15,7 @@ LIMIT = 2_000_000
 
 
 def post(url, body, headers):
-    req = Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
+    req = Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "portfolio-resume-chat/1.0", **headers})
     with urlopen(req, timeout=25) as response:
         return json.load(response)
 
@@ -111,9 +111,9 @@ class handler(BaseHTTPRequestHandler):
             context = json.dumps({"resume": chunks, "projects": related, "question": question})
             result = post(
                 "https://api.groq.com/openai/v1/chat/completions",
-                {"model": os.getenv("GROQ_MODEL", "llama-3.1-8b-instant"),
+                {"model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
                  "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": context}],
-                 "temperature": 0.2, "max_completion_tokens": 350},
+                 "temperature": 0.2, "max_completion_tokens": 600},
                 {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
             )
             answer = result["choices"][0]["message"]["content"].strip()
