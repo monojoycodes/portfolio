@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build-ssr/
+.vercel/
+.env
+.env.*
