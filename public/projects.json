@@ -19,7 +19,8 @@
         "Record",
         "MongoDB stores the schedule and the API records an audit trail of changes."
       ]
-    ]
+    ],
+    "demo": "https://skyboard-frontend.onrender.com/"
   },
   {
     "slug": "camp-fire",
@@ -63,7 +64,8 @@
         "Answer",
         "The assistant uses the retrieved context to answer through a web interface or the terminal."
       ]
-    ]
+    ],
+    "demo": "https://huggingface.co/spaces/monojoycodes/multi-query-RAG"
   },
   {
     "slug": "genomedl",

@@ -36,7 +36,7 @@ function Home(){
 }function Project(){const {slug}=useParams();const p=projects.find(v=>v.slug===slug);useEffect(()=>{window.scrollTo(0,0);document.title=(p?.name||'Project')+' · Monojoy Dey';document.querySelector('.detail h1')?.focus();return()=>{document.title='Monojoy Dey · Software developer'}},[slug]);return p?<Detail project={p}/>:<main className="detail"><h1>Project unavailable</h1><a href="/#projects">All projects</a></main>}
 function App(){
  const navigate=useNavigate();
- const routeClick=useCallback(event=>{const a=event.target.closest('a');if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const routeClick=useCallback(event=>{const a=event.target.closest('a');if(!a||a.target==="_blank"||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  const u=new URL(a.href);if(u.origin!==location.origin||!(u.pathname==='/'||u.pathname.startsWith('/projects/')||u.pathname==='/skills/'))return;
  event.preventDefault();navigate(u.pathname+u.hash);},[navigate]);
  return <div onClick={routeClick}><a className="skip" href="/#projects">Skip to projects</a><Header/><Routes><Route path="/" element={<Home routeClick={routeClick}/>}/><Route path="/projects/" element={<ProjectsPage/>}/><Route path="/skills/" element={<SkillsPage/>}/><Route path="/projects/:slug" element={<Project/>}/></Routes><Chat/></div>

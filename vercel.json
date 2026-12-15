@@ -1,1 +1,21 @@
-{"functions":{"api/resume.py":{"includeFiles":"public/**"}},"rewrites":[{"source":"/add-resume","destination":"/api/resume"},{"source":"/current-resume.pdf","destination":"/api/resume?download=1"}]}
+{
+  "functions": {
+    "api/resume.py": {
+      "includeFiles": "public/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/add-resume",
+      "destination": "/api/resume"
+    },
+    {
+      "source": "/current-resume.pdf",
+      "destination": "/api/resume?download=1"
+    },
+    {
+      "source": "/monitor",
+      "destination": "/api/resume?monitor=1"
+    }
+  ]
+}
