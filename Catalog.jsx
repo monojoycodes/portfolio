@@ -24,7 +24,7 @@ function Badges({items}){
    return <li key={item}><img className="skill-logo" src={'/skills/'+slug+'.svg'} alt="" width="20" height="20"/>{item}</li>
  })}</ul>
 }
-function usePage(title){useEffect(()=>{document.title=title+' · Monojoy Dey';window.scrollTo(0,0);return()=>{document.title='Monojoy Dey · Software developer'}},[title])}
+function usePage(title){useEffect(()=>{window.scrollTo(0,0)},[title])}
 
 // Each cover is a small plot drawn from the project's theme. No image downloads.
 function Plot({slug}){

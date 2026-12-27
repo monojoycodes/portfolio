@@ -1,3 +1,4 @@
+import {head,pages} from './seo.mjs';
 import {ProjectsPage,SkillsPage} from './Catalog.jsx';
 import React,{useCallback,useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -33,8 +34,17 @@ function Home(){
    return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);reduced.removeEventListener('change',schedule);cancelAnimationFrame(frame);document.documentElement.style.setProperty('--read',0)}
  },[]);
  return <Sections/>
-}function Project(){const {slug}=useParams();const p=projects.find(v=>v.slug===slug);useEffect(()=>{window.scrollTo(0,0);document.title=(p?.name||'Project')+' · Monojoy Dey';document.querySelector('.detail h1')?.focus();return()=>{document.title='Monojoy Dey · Software developer'}},[slug]);return p?<Detail project={p}/>:<main className="detail"><h1>Project unavailable</h1><a href="/#projects">All projects</a></main>}
+}function Project(){const {slug}=useParams();const p=projects.find(v=>v.slug===slug);useEffect(()=>{window.scrollTo(0,0);document.querySelector('.detail h1')?.focus()},[slug]);return p?<Detail project={p}/>:<main className="detail"><h1>Project unavailable</h1><a href="/#projects">All projects</a></main>}
 function App(){
+ const {pathname}=useLocation();
+ useEffect(()=>{
+   const page=pages.find(item=>item.path===pathname || item.path===pathname+'/');
+   if(!page)return;
+   const metadata=document.createElement('template');
+   metadata.innerHTML=head(page);
+   document.head.querySelectorAll('[data-seo]').forEach(node=>node.remove());
+   document.head.append(metadata.content);
+ },[pathname]);
  const navigate=useNavigate();
  const routeClick=useCallback(event=>{const a=event.target.closest('a');if(!a||a.target==="_blank"||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  const u=new URL(a.href);if(u.origin!==location.origin||!(u.pathname==='/'||u.pathname.startsWith('/projects/')||u.pathname==='/skills/'))return;
