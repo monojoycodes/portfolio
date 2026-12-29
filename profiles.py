@@ -67,7 +67,16 @@ def github():
 
 
 def repositories():
-    rows = json.loads(fetch("https://api.github.com/users/monojoycodes/repos?per_page=100&sort=updated"))
+    rows = []
+    page = 1
+    while True:
+        batch = json.loads(fetch(f"https://api.github.com/users/{USERNAME}/repos?type=owner&per_page=100&sort=updated&page={page}"))
+        if not isinstance(batch, list):
+            raise ValueError("GitHub unavailable")
+        rows.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
     return [{"name": row["name"], "url": row["html_url"], "language": row["language"],
              "description": (row["description"] or "")[:180]} for row in rows]
 
