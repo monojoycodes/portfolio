@@ -1,5 +1,27 @@
 [
   {
+    "slug": "ai-ticket",
+    "name": "AI Ticket",
+    "category": "AI-assisted support",
+    "stack": "Node.js · Express · MongoDB · Inngest · Gemini",
+    "outcome": "Customers can track support requests while a background worker prioritizes each ticket and finds a moderator with matching skills.",
+    "repo": "ai-ticket",
+    "steps": [
+      [
+        "Submit",
+        "Express saves the ticket in MongoDB and returns its ID. Customers can check the status without waiting for AI analysis."
+      ],
+      [
+        "Triage",
+        "The ticket/created event triggers an Inngest worker. Gemini suggests a priority, troubleshooting steps and the skills needed to resolve the issue."
+      ],
+      [
+        "Assign",
+        "The worker looks for a moderator with a matching skill, then falls back to an admin. Nodemailer emails the assignee. If neither is available, the ticket stays unassigned."
+      ]
+    ]
+  },
+  {
     "slug": "skyboard",
     "name": "SkyBoard",
     "category": "Backend engineering",

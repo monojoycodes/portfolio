@@ -1,5 +1,5 @@
 import React,{useEffect} from 'react';
-import {projects,github} from './data.mjs';
+import {featured as ordered,github} from './data.mjs';
 
 const skills=[
  ['Languages',['Java','Python','JavaScript','SQL']],
@@ -9,19 +9,19 @@ const skills=[
  ['Delivery & testing',['Docker','Git','GitHub Actions','Linux / Bash','Render','Jest','Morgan']]
 ];
 const results={
+ 'ai-ticket':{label:'Ticket routing',items:[['Background jobs','Inngest'],['Priority & skill suggestions','Gemini'],['Assignment fallback','Admin']] },
  genomedl:{label:'Model evaluation',items:[['Hereditary cancer panel','130 genes'],['Out-of-gene ROC AUC','0.9919'],['Inference framework','PyTorch']]},
  'camp-fire':{label:'Authentication coverage',items:[['Account lifecycle','Register & verify'],['Sessions','Login & refresh'],['Recovery','Reset password']]},
  'rag-assistant':{label:'Evaluation against single-query retrieval',items:[['Retrieval failures','60% reduction'],['Semantic similarity','5.7% improvement']],demo:'https://huggingface.co/spaces/monojoycodes/multi-query-RAG'},
  skyboard:{label:'Deployment & performance',items:[['p95 latency','Under 300 ms'],['Deployment','Render'],['Delivery','GitHub Actions']],demo:'https://skyboard-frontend.onrender.com/'}
 };
-const ordered=['genomedl','camp-fire','rag-assistant','skyboard'].map(slug=>projects.find(p=>p.slug===slug));
 const related=['genomedl','camp-fire','rag-assistant','skyboard','skyboard'];
 const symbols=['{ }','/api','Σ','< >','$'];
 const iconAliases={Express:"express-js",Chroma:"chromadb"};
-function Badges({items}){
+export function Badges({items}){
  return <ul className="badges">{items.map(item=>{
    const slug=iconAliases[item]??item.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-   return <li key={item}><img className="skill-logo" src={'/skills/'+slug+'.svg'} alt="" width="20" height="20"/>{item}</li>
+   return <li key={item}><img className="skill-logo" src={'/skills/'+slug+(slug==='inngest'?'.png':'.svg')} alt="" width="20" height="20"/>{item}</li>
  })}</ul>
 }
 function usePage(title){useEffect(()=>{window.scrollTo(0,0)},[title])}
@@ -33,6 +33,7 @@ function Plot({slug}){
      const t=col/84;
      let y;
      if(slug==='genomedl')y=45+Math.sin(t*11+row*.14)*(12+8*Math.sin(t*3))+row*.42;
+     else if(slug==='ai-ticket')y=45+(row-11.5)*.65+(Math.floor(row/8)-1)*25*(1+Math.tanh(7*(t-.5)))/2;
      else if(slug==='camp-fire')y=71-row*.48-(40-row*.8)*Math.max(0,1-Math.abs(t-.54)*3.3);
      else if(slug==='rag-assistant')y=12+row*2.6+(44-(12+row*2.6))*Math.exp(-Math.pow((t-.67)*3.8,2));
      else y=75-row*.65-44*t+Math.sin(t*6+row*.045)*8;
@@ -43,12 +44,13 @@ function Plot({slug}){
  return <div className={'plot plot-'+slug} aria-hidden="true"><svg viewBox="0 0 240 90" preserveAspectRatio="none">{strokes}</svg></div>
 }
 const flows={
+ 'ai-ticket':[['Express API'],['MongoDB ticket','ticket/created event'],['Inngest worker','Gemini triage'],['Skill match','Email notification']],
  genomedl:[['Variant features','Syndrome embedding','Protein embedding'],['FusionResNet'],['Calibrated score']],
  'camp-fire':[['Client'],['Express auth routes'],['Account controller'],['MongoDB user record']],
  'rag-assistant':[['Question'],['Query expansion'],['Chroma retrieval'],['Grounded answer']],
  skyboard:[['Flight update'],['JWT & ownership checks'],['Schedule controller'],['MongoDB']]
 };
-function Architecture({project}){
+export function Architecture({project}){
  return <figure className="arch-flow"><figcaption>{project.name} architecture</figcaption><ol>{flows[project.slug].map(nodes=><li key={nodes[0]}>{nodes.map(node=><span key={node}>{node}</span>)}</li>)}</ol></figure>
 }
 export function ProjectsPage(){

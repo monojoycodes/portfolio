@@ -14,11 +14,11 @@ export const pages = [
    title:'Monojoy Dey | Software Developer in Nagpur',
    description:'Explore Monojoy Dey’s backend and machine learning projects, coding activity, technical skills and resume. Based in Nagpur, India.'},
   {path:'/projects/', page:'Projects', name:'Projects', image:'projects',
-   description:'Explore Monojoy Dey’s software projects, from SkyBoard and Camp Fire to GenomeDL and multi-query retrieval, with architecture diagrams and GitHub repositories.'},
+   description:'Explore Monojoy Dey’s software projects, including AI Ticket, SkyBoard, Camp Fire, GenomeDL and multi-query retrieval, with architecture diagrams and GitHub repositories.'},
   {path:'/skills/', page:'Skills', name:'Skills', image:'skills',
    description:'See the languages, frameworks and tools Monojoy Dey uses for backend development, testing and machine learning, including Python, Express, MongoDB and PyTorch.'},
   ...projects.map(project => ({
-    path:'/projects/'+project.slug+'/', image:project.slug, project, name:project.name,
+    path:'/projects/'+project.slug+'/', image:project.slug==='ai-ticket'?'projects':project.slug, project, name:project.name,
     title:project.name+' – '+project.category+' | Monojoy Dey',
     description:project.outcome+' Built with '+project.stack.replaceAll(' · ', ', ')+'.'
   }))
